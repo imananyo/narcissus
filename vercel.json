@@ -1,0 +1,33 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "outputDirectory": "public",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/robots.txt", "destination": "/api/seo?file=robots.txt" },
+    { "source": "/sitemap.xml", "destination": "/api/seo?file=sitemap.xml" },
+    { "source": "/llms.txt", "destination": "/api/seo?file=llms.txt" },
+    { "source": "/favicon.ico", "destination": "/assets/mark.svg" },
+    { "source": "/favicon.png", "destination": "/assets/mark.svg" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'" }
+      ]
+    }
+  ],
+  "functions": {
+    "api/demo.js": { "maxDuration": 30 },
+    "api/cron/retry-emails.js": { "maxDuration": 60 },
+    "api/seo.js": { "includeFiles": "templates/**" }
+  },
+  "crons": [
+    { "path": "/api/cron/retry-emails", "schedule": "0 3 * * *" }
+  ]
+}

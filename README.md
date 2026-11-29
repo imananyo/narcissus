@@ -1,48 +1,76 @@
 # Narcissus — enterprise AI agents, GenAI & RAG
 
-Marketing website **with a backend**: a small Node server serves the site and handles demo bookings.
+Marketing website with a small backend for demo bookings. Deploys to **Vercel** from GitHub; runs locally on Windows with one command.
 
-## Run it
-Double-click **`Start Narcissus.cmd`** (or `npm start`), then open http://127.0.0.1:4410.
-Requires Node.js 22.13+ (uses the built-in `node:sqlite`). One dependency: `nodemailer`.
+## Architecture
 
-## How a demo booking works
-1. A visitor fills in the form (name, work email, company, interest, optional phone/WhatsApp, preferred contact).
-2. `POST /api/demo` validates it, blocks bots (hidden honeypot field + "filled in under 2 s" check) and rate-limits to 5 bookings per IP per hour.
-3. The lead is saved to `data/leads.db` (SQLite), then emailed to `LEAD_TO_EMAIL`. Reply-To is set to the visitor, so you can just hit Reply. If the visitor left a number, the email has a "Message lead on WhatsApp" button.
-4. Only after the booking is saved does the server return a WhatsApp link (`wa.me/OWNER_WHATSAPP`) and the page shows "Chat with us on WhatsApp".
-5. If sending fails or SMTP isn't set up yet, the lead stays in the database and the server retries every 5 minutes (up to 10 attempts).
+| Part | Local (`npm start`) | Vercel (production) |
+|---|---|---|
+| Website (`public/`) | served by `scripts/serve.js` | static files on Vercel's CDN |
+| `POST /api/demo`, `GET /api/health` | `scripts/serve.js` | functions in `api/` |
+| `/robots.txt`, `/sitemap.xml`, `/llms.txt` | rendered from `templates/` | `api/seo.js` (via `vercel.json` rewrites) |
+| Lead database | SQLite, `data/leads.db` | PostgreSQL via `DATABASE_URL` (required) |
+| Retry of unsent emails | every 5 min inside the server | Vercel Cron, daily → `/api/cron/retry-emails` |
 
-**Privacy:** the WhatsApp number lives only in `.env` and reaches the browser only in the response to a successful booking. The owner email is shown publicly in the Book a demo section by owner request (2026-11-29). It is written directly in the HTML as a plain mailto link.
+All request logic lives in `lib/` and is shared by both, so local and production behave the same:
+- `lib/config.js` reads settings (loads `.env` locally only).
+- `lib/db.js` has two database adapters (PostgreSQL and SQLite) with the same API.
+- `lib/mailer.js` builds and sends the lead email, with retries.
+- `lib/handlers.js` handles each endpoint.
+- `lib/vercel.js` connects the functions in `api/` to those handlers.
 
-## Email setup (required for lead emails)
-Gmail needs an **App Password** (your normal password won't work):
-1. Google Account → Security → turn on 2-Step Verification.
-2. Google Account → Security → App passwords → create one named "Narcissus".
-3. Paste the 16-character password into `.env` as `SMTP_PASS=` and restart the server.
-Check with http://127.0.0.1:4410/api/health → `"mail":"configured"`.
+Why: Vercel's filesystem is read-only and its functions stop when they respond, so the old single `server.js` (which created `./data` and used in-process timers) crashed there with `ENOENT: mkdir '/var/task/data'`.
 
-## Files
-- `server.js` — static server, `/api/demo`, `/api/health`, security headers (CSP), SQLite storage, email + retry
-- `.env` — private settings (gitignored). `.env.example` is the template.
-- `public/` — `index.html`, `styles.css`, `app.js`, `assets/mark.svg`
-- `data/leads.db` — all leads (gitignored)
+## Run locally (Windows)
+Double-click **`Start Narcissus.cmd`**, or in a terminal (VS Code: Ctrl+`):
+```
+npm install     # first time
+npm start       # http://127.0.0.1:4410
+npm run dev     # same, restarts when server code or .env changes
+npm test        # 14 API tests (SQLite); TEST_DATABASE_URL=postgres://… npm test runs them on PostgreSQL
+```
+Requires Node.js 22.13+. Settings come from `.env` (copy `.env.example`). With `DATABASE_URL` empty, leads go to `data/leads.db`.
 
-## Deploying
-Any Node host works (Render, Railway, a VPS). Set the `.env` values as environment variables, `HOST=0.0.0.0`, `TRUST_PROXY=1`, and use a persistent disk for `data/` (or set `DATA_DIR`). Static-only hosts (GitHub Pages, Netlify static) **won't** run the backend.
+## Deploy: GitHub → Vercel
+
+1. **Database.** In the Vercel project go to **Storage**, then **Create / Connect Database**, pick **Neon (Postgres)** and connect it to the project. This sets `DATABASE_URL` for you. Any other PostgreSQL works too: set `DATABASE_URL` yourself. The `leads` table is created automatically on first use.
+2. **Environment variables** (Project → Settings → Environment Variables, Production):
+
+   | Variable | Required | Notes |
+   |---|---|---|
+   | `DATABASE_URL` | **yes** | PostgreSQL connection string (added by step 1). Without it bookings return "temporarily unavailable" and the logs say why. |
+   | `LEAD_TO_EMAIL` | for email | where lead notifications go |
+   | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | for email | Gmail: `smtp.gmail.com`, `465`, your address, an **App Password**. If these are missing the site still works; leads are stored and emailed once they're set. |
+   | `OWNER_WHATSAPP` | optional | digits with country code; returned as a WhatsApp link after a booking |
+   | `SITE_URL` | recommended | `https://your-domain`, used in robots.txt, sitemap.xml and llms.txt (defaults to the deployment's own https address) |
+   | `CRON_SECRET` | recommended | 16+ random characters; protects the email-retry job |
+
+   `PORT`, `HOST` and `TRUST_PROXY` are only used locally.
+3. **Build settings.** Leave everything on defaults. `vercel.json` sets Framework = Other, output = `public/`, the functions, the rewrites, the security headers and the daily cron.
+4. Push to `main`. Vercel builds and deploys automatically. Redeploy after changing environment variables.
+
+**Check after deploying:** `/api/health` should return `{"ok":true,"mail":"configured"}`. Then submit a test booking and confirm the email arrives.
+
+### Email delivery and retries
+A booking is saved first, then the email is sent before the response returns (up to 9 s). If sending fails or times out, the lead stays in the database as `failed` or `pending` and is retried:
+- by **Vercel Cron once a day** (the Hobby plan allows at most one run per day; on Pro you can change `crons[0].schedule` in `vercel.json`, e.g. `*/15 * * * *`),
+- or immediately with: `curl -H "Authorization: Bearer $CRON_SECRET" https://your-domain/api/cron/retry-emails`.
+
+Before sending, each lead is claimed atomically in the database, so the booking request and the retry job never email the same lead twice. A lead that has been stuck in `sending` for 10 minutes becomes retryable again, and each lead gets up to 10 attempts.
+
+### Reading leads
+Production leads are in the `leads` table of your Postgres database: Neon console → SQL Editor → `SELECT * FROM leads ORDER BY created_at DESC;`. Local leads are in `data/leads.db`.
+
+## Privacy and security
+- The owner email is shown publicly in the Book a demo section by the owner's request. The WhatsApp number stays in environment variables and reaches the browser only in the response to a saved booking. SMTP credentials never leave the server.
+- `.env`, `.env*.local`, `data/` and `.vercel/` are git-ignored. `.vercelignore` also keeps them out of CLI deploys.
+- Content-Security-Policy and other security headers are set both by the functions and by `vercel.json` for static files. A test checks that the two match.
+- Bot protection: a honeypot field, a minimum fill time, and a limit of 5 bookings per IP per hour (counted in the database, so it works across serverless instances).
 
 ## Content to confirm before going live
-- **RailwayOps AI** case study: no project files were found on this machine, so it was written from the brief "AI for Indian Railways". Check every claim.
+- **RailwayOps AI** case study was written from the brief "AI for Indian Railways". Check every claim.
 - Headline metrics (12 weeks, 94 %, 60 %, 99.9 %) and footer certifications (SOC 2, ISO 27001) are placeholders.
-- Client names (Databydupwork, Devyuth, Beacon Overseas) are shown as text wordmarks. Swap in real logos with permission.
+- When you add projects to the Work section, update `templates/llms.txt` too.
 
 ## Interface reference (studied with REA, Nov 2026)
 Layout follows routerplus.com's section rhythm, captured via REA (`inspect_web_page`, `capture_web_screenshot`). Brand, copy, colours, fonts and artwork are original.
-
-
-## SEO and AI discovery files
-- `/robots.txt`: allows all crawlers, including GPTBot, ClaudeBot, PerplexityBot and Google-Extended, and blocks `/api/`.
-- `/sitemap.xml`: lists the home page and `llms.txt`; `lastmod` is taken from `index.html`.
-- `/llms.txt`: a plain-language summary of Narcissus (services, work, clients, contact) for AI assistants, following the llms.txt convention.
-
-These live in `public/` with `{{SITE_URL}}` placeholders, which the server fills in. **Before going live, set `SITE_URL=https://your-domain` in `.env`.** If it's empty, the address the visitor used is filled in instead. When you add or change projects, update `public/llms.txt` too.
