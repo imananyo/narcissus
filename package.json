@@ -1,0 +1,17 @@
+{
+  "name": "narcissus",
+  "version": "1.0.0",
+  "description": "Narcissus website + lead backend",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch-path=server.js --watch-path=.env server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "nodemailer": "^10.5.0"
+  },
+  "private": true
+}

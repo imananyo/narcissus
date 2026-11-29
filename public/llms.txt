@@ -1,0 +1,38 @@
+# Narcissus
+
+> Narcissus designs, builds and runs enterprise AI: AI agents, generative AI applications and retrieval-augmented generation (RAG) systems, grounded in a client's own data, evaluated against the client's own quality bar, and deployed inside their perimeter (VPC, on-prem or sovereign cloud).
+
+Narcissus is model-agnostic. It works with commercial APIs, open-weight models and fine-tuned models, and picks whichever clears the client's quality bar at the lowest cost. A typical engagement goes Discovery (weeks 0–2) → Pilot on real data (weeks 3–6) → Production with security review, guardrails, monitoring and SLAs (weeks 7–12) → Scale. Clients own the code, prompts, eval sets and fine-tuned weights built for them.
+
+## Services
+
+- [AI agents]({{SITE_URL}}/#solutions): multi-step agents that call enterprise tools and APIs, with human-in-the-loop approvals, scoped permissions and replayable traces.
+- [Generative AI apps]({{SITE_URL}}/#solutions): copilots, drafting assistants and content pipelines embedded in existing tools.
+- [RAG systems]({{SITE_URL}}/#solutions): ingestion, hybrid retrieval, re-ranking, permission-aware (ACL) answers with source citations.
+- [Evaluation & guardrails]({{SITE_URL}}/#evals): golden question sets, LLM-as-judge, red-teaming, runtime PII and policy checks.
+- [Model adaptation]({{SITE_URL}}/#solutions): fine-tuning and distillation of open-weight models to cut cost per task.
+- [Managed AI operations]({{SITE_URL}}/#solutions): monitoring, drift and regression alerts, spend governance.
+
+## Work
+
+- [RailwayOps AI]({{SITE_URL}}/#work): AI for Indian Railways operations: a rules and circulars assistant with clause citations (English and Hindi), delay and incident intelligence, a maintenance agent that drafts work orders, and a passenger query copilot.
+- [Tenderlens]({{SITE_URL}}/#work): tender intelligence for Indian contractors and MSMEs: live ingestion from GeM, the World Bank and NIC eProcurement portals, AI bid-document analysis with page citations and OCR, results and L1 price intelligence, alerts and a tool-using assistant.
+- [Shelfcraft]({{SITE_URL}}/#work): a generative-AI creative studio for e-commerce sellers: product intelligence, brand-safe copy, image generation and editing, A+ content, video, bulk runs and an Android app, running on open models locally.
+- [RetainAI](https://github.com/imananyo/RetainAI-AI-Powered-SaaS-Churn-Retention-Intelligence-Platform): SaaS churn and retention intelligence delivered for an Upwork client: a Customer 360 SQL warehouse, churn prediction models, SHAP explainability, and an LLM retention copilot with Streamlit and Power BI dashboards.
+- [Specboard](https://github.com/imananyo/Specboard): an AI product-management workspace: chat that writes PRDs, AI review, planning tools, competitive intelligence, real-time co-editing, integrations, a REST API and an MCP server.
+
+## Clients
+
+- Databydupwork
+- Devyuth
+- Beacon Overseas
+
+## Contact
+
+- [Book a demo]({{SITE_URL}}/#contact): a solutions architect replies within one business day.
+- Email: duttaananya8609@gmail.com
+
+## Optional
+
+- [How Narcissus compares]({{SITE_URL}}/#compare): versus building in-house, large consultancies and single-purpose SaaS tools.
+- [FAQ]({{SITE_URL}}/#faq): data residency, model choice, timelines, IP ownership.

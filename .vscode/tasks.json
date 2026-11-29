@@ -1,0 +1,8 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "Narcissus: start", "type": "npm", "script": "start", "isBackground": true, "problemMatcher": [], "group": { "kind": "build", "isDefault": true } },
+    { "label": "Narcissus: dev (auto-restart)", "type": "npm", "script": "dev", "isBackground": true, "problemMatcher": [] },
+    { "label": "Narcissus: install", "type": "shell", "command": "npm install", "problemMatcher": [] }
+  ]
+}

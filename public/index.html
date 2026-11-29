@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Narcissus · Enterprise AI agents, GenAI and RAG</title>
+<meta name="description" content="Narcissus designs, builds and runs AI agents, generative AI applications and RAG systems for the enterprise — grounded in your own data, evaluated on your own bar.">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Announcement bar -->
+<div class="announce">
+  <span class="pill">NEW</span>
+  <span>Echo agentic RAG is live — answers with citations you can audit</span>
+  <a href="#echo">See what's new →</a>
+</div>
+
+<!-- Navigation -->
+<header class="nav" id="top">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="Narcissus home">
+      <img src="assets/mark.svg" alt="" width="22" height="22"><span>narcissus</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#solutions">Solutions</a>
+      <a href="#work">Work</a>
+      <a href="#platform">Platform</a>
+      <a href="#evals">Evaluations</a>
+      <a href="#delivery">Delivery</a>
+      <a href="#compare">Why us</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="link" href="#contact">Sign in</a>
+      <a class="btn btn-primary" href="#contact">Book a demo</a>
+      <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-menu" hidden>
+    <a href="#solutions">Solutions</a><a href="#work">Work</a><a href="#platform">Platform</a><a href="#evals">Evaluations</a>
+    <a href="#delivery">Delivery</a><a href="#compare">Why us</a><a href="#faq">FAQ</a>
+    <a class="btn btn-primary" href="#contact">Book a demo</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- Hero -->
+<section class="hero" aria-labelledby="hero-title">
+  <canvas id="flow" aria-hidden="true"></canvas>
+  <div class="hero-sources" aria-hidden="true">
+    <div class="tile" data-side="l" style="--x:9%;--y:22%"><b>SP</b><i>SharePoint</i></div>
+    <div class="tile" data-side="l" style="--x:4%;--y:46%"><b>DB</b><i>Postgres</i></div>
+    <div class="tile" data-side="l" style="--x:14%;--y:68%"><b>CRM</b><i>CRM</i></div>
+    <div class="tile" data-side="l" style="--x:20%;--y:38%"><b>PDF</b><i>Contracts</i></div>
+    <div class="tile" data-side="l" style="--x:12%;--y:86%"><b>S3</b><i>Data lake</i></div>
+    <div class="tile out" data-side="r" style="--x:88%;--y:20%"><b>AG</b><i>Agents</i></div>
+    <div class="tile out" data-side="r" style="--x:93%;--y:44%"><b>CO</b><i>Copilots</i></div>
+    <div class="tile out" data-side="r" style="--x:83%;--y:62%"><b>SR</b><i>Search</i></div>
+    <div class="tile out" data-side="r" style="--x:91%;--y:82%"><b>WF</b><i>Workflows</i></div>
+  </div>
+  <div class="hero-card">
+    <p class="kicker">Built for regulated, data-heavy enterprises</p>
+    <h1 id="hero-title">Enterprise AI that reflects<br><span class="accent">your own knowledge</span></h1>
+    <p class="hero-sub">Agents, generative AI and RAG systems — designed, built and run on your data, inside your perimeter.</p>
+    <a class="btn btn-primary btn-wide" href="#solutions">I need an AI solution →</a>
+    <a class="under" href="#contact">Book a demo</a>
+  </div>
+</section>
+
+<!-- Logo strip -->
+<section class="strip" aria-label="Clients">
+  <div class="wrap strip-inner">
+    <span class="mono">Trusted by</span>
+    <ul class="clients">
+      <li><span class="cl-mark" aria-hidden="true">D</span>Databydupwork</li>
+      <li><span class="cl-mark" aria-hidden="true">Dy</span>Devyuth</li>
+      <li><span class="cl-mark" aria-hidden="true">B</span>Beacon Overseas</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Announcement card -->
+<section class="wrap" id="echo">
+  <div class="promo reveal">
+    <div class="promo-art" aria-hidden="true"><canvas id="promoCanvas"></canvas></div>
+    <div class="promo-main">
+      <h2><span class="promo-name">Echo</span> <small>by Narcissus</small><br>is here.</h2>
+      <div class="promo-meta">
+        <div class="chips"><span>Hybrid search</span><span>Re-ranking</span><span>Citations</span><span>ACL-aware</span></div>
+        <p>Agentic RAG that plans, retrieves, verifies and cites.</p>
+      </div>
+    </div>
+    <div class="promo-side"><a class="btn btn-light" href="#contact">Request early access →</a></div>
+  </div>
+</section>
+
+<!-- Evals visual -->
+<section class="section" id="evals" aria-labelledby="evals-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 id="evals-title">Grounded on your data.<br><span class="accent">Measured on your bar.</span></h2>
+      <p>Every system we ship is scored against your own golden questions and production traffic — not leaderboard benchmarks.</p>
+    </div>
+    <div class="evals reveal">
+      <div class="evals-ctl" role="tablist" aria-label="Use cases">
+        <button role="tab" aria-selected="true" data-case="0">Policy Q&amp;A</button>
+        <button role="tab" aria-selected="false" data-case="1">Claims agent</button>
+        <button role="tab" aria-selected="false" data-case="2">Contract review</button>
+        <button role="tab" aria-selected="false" data-case="3">IT service desk</button>
+      </div>
+      <div class="evals-body">
+        <div class="evals-chart" id="evalsChart" aria-live="polite"></div>
+        <aside class="evals-side">
+          <div class="stat"><span class="mono">Quality bar</span><strong id="evBar">0.90</strong></div>
+          <div class="stat"><span class="mono">Eval set</span><strong id="evSet">1,240 Qs</strong></div>
+          <div class="stat"><span class="mono">Shipped config</span><strong id="evPick">Hybrid + rerank</strong></div>
+          <p class="evals-note" id="evNote"></p>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Solutions -->
+<section class="section tinted" id="solutions" aria-labelledby="sol-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 id="sol-title">What we deliver.<br><span class="accent">End to end.</span></h2>
+      <p>From the first use case to a portfolio of AI systems — one partner, one platform, one accountable team.</p>
+    </div>
+    <div class="grid3">
+      <article class="card reveal">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="6" r="2"/><circle cx="20" cy="6" r="2"/><circle cx="12" cy="21" r="2"/><path d="M6 7l4 3.5M18 7l-4 3.5M12 15v4"/></svg></div>
+        <h3>AI Agents</h3>
+        <p>Multi-step agents that call your tools and APIs, with human-in-the-loop approvals, scoped permissions and full traces.</p>
+        <ul><li>Tool &amp; API orchestration</li><li>Approval checkpoints</li><li>Replayable traces</li></ul>
+      </article>
+      <article class="card reveal">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v10H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></div>
+        <h3>Generative AI apps</h3>
+        <p>Copilots, drafting assistants and content pipelines embedded in the tools your teams already use.</p>
+        <ul><li>Copilots &amp; assistants</li><li>Document generation</li><li>Summaries at scale</li></ul>
+      </article>
+      <article class="card reveal">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="7" ry="2.5"/><path d="M5 5v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V5"/><path d="M5 11v6c0 1.4 3.1 2.5 7 2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M20 20l2 2"/></svg></div>
+        <h3>RAG systems</h3>
+        <p>Retrieval over millions of documents with hybrid search, re-ranking, permission filters and source citations.</p>
+        <ul><li>Ingestion &amp; chunking</li><li>Hybrid retrieval</li><li>ACL-aware answers</li></ul>
+      </article>
+      <article class="card reveal">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+        <h3>Evaluation &amp; guardrails</h3>
+        <p>Golden sets, LLM-as-judge, red-teaming and runtime guardrails for PII, toxicity and off-policy answers.</p>
+        <ul><li>Custom eval suites</li><li>Red-team reports</li><li>Runtime policy checks</li></ul>
+      </article>
+      <article class="card reveal">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></div>
+        <h3>Model adaptation</h3>
+        <p>Fine-tuning and distillation of open-weight models when a smaller, cheaper model can clear your quality bar.</p>
+        <ul><li>LoRA / full fine-tunes</li><li>Distillation</li><li>Cost-per-task tuning</li></ul>
+      </article>
+      <article class="card reveal">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>Managed AI operations</h3>
+        <p>24/7 monitoring, drift detection, cost controls and continuous re-evaluation once your systems are live.</p>
+        <ul><li>Observability</li><li>Drift &amp; regression alerts</li><li>Spend governance</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Work / case studies -->
+<section class="section" id="work" aria-labelledby="work-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 id="work-title">Enterprise-grade work,<br><span class="accent">in production.</span></h2>
+      <p>Five platforms we designed and built end to end: data pipelines, retrieval, predictive models, agents, evaluation and the product around them.</p>
+    </div>
+
+    <div class="work-filter reveal" role="tablist" aria-label="Projects">
+      <button role="tab" aria-selected="true" data-work="all">All</button>
+      <button role="tab" aria-selected="false" data-work="rail">RailwayOps AI</button>
+      <button role="tab" aria-selected="false" data-work="tender">Tenderlens</button>
+      <button role="tab" aria-selected="false" data-work="shelf">Shelfcraft</button>
+      <button role="tab" aria-selected="false" data-work="retain">RetainAI</button>
+      <button role="tab" aria-selected="false" data-work="spec">Specboard</button>
+    </div>
+
+    <article class="case reveal" data-case="rail">
+      <div class="case-head">
+        <span class="mono case-tag">Public sector · Transport</span>
+        <h3>RailwayOps AI</h3>
+        <p class="case-lede">AI for Indian Railways operations — answers grounded in rulebooks and circulars, and agents that turn field reports into action.</p>
+      </div>
+      <div class="case-body">
+        <div>
+          <h4 class="mono">What it does</h4>
+          <ul class="case-list">
+            <li><strong>Rules &amp; circulars assistant.</strong> RAG over operating manuals, safety rules and circulars, answering in English or Hindi with the exact clause cited.</li>
+            <li><strong>Delay &amp; incident intelligence.</strong> Classifies incident and delay reports, spots recurring causes by section and asset, and summarises them for control rooms.</li>
+            <li><strong>Maintenance agent.</strong> Turns inspection notes into structured defects and draft work orders, routed for human approval.</li>
+            <li><strong>Passenger query copilot.</strong> Drafts grievance replies from policy, with escalation for anything outside it.</li>
+          </ul>
+        </div>
+        <aside class="case-facts">
+          <div><span class="mono">Pattern</span><strong>RAG + agents</strong></div>
+          <div><span class="mono">Languages</span><strong>English · Hindi</strong></div>
+          <div><span class="mono">Deployment</span><strong>On-prem / private cloud</strong></div>
+          <div class="chips-l"><span>Citations</span><span>Human approval</span><span>Audit trail</span></div>
+        </aside>
+      </div>
+    </article>
+
+    <article class="case reveal" data-case="tender">
+      <div class="case-head">
+        <span class="mono case-tag">GovTech · Procurement intelligence</span>
+        <h3>Tenderlens</h3>
+        <p class="case-lede">Tender intelligence for Indian contractors, suppliers and MSMEs — every live government bid, read by AI, with the evidence on the page.</p>
+      </div>
+      <div class="case-body">
+        <div>
+          <h4 class="mono">What it does</h4>
+          <ul class="case-list">
+            <li><strong>Live tender ingestion.</strong> Scheduled connectors for GeM, the World Bank procurement API and 29 NIC eProcurement portals, plus file import for other portals. Data is deduplicated across portals, and site rules (robots.txt) are respected.</li>
+            <li><strong>AI document analysis with page citations.</strong> Bid PDFs and their attachments are parsed for deadlines, EMD, eligibility and risk clauses. Scanned pages are read with OCR, and every AI claim must match a quote on the cited page.</li>
+            <li><strong>Results &amp; L1 price intelligence.</strong> Bid results, sellers, offered prices and awards feed competitor, buyer and product analytics.</li>
+            <li><strong>Alerts &amp; assistant.</strong> Saved searches, deadline reminders, tracking, and a tool-using assistant that checks facts before answering.</li>
+          </ul>
+        </div>
+        <aside class="case-facts">
+          <div><span class="mono">Live bids tracked</span><strong>40,000+ (GeM)</strong></div>
+          <div><span class="mono">Sources</span><strong>GeM · World Bank · 29 NIC portals</strong></div>
+          <div><span class="mono">Stack</span><strong>FastAPI · PostgreSQL · Next.js</strong></div>
+          <div><span class="mono">Quality</span><strong>74 API tests · 9 end-to-end flows</strong></div>
+          <div class="chips-l"><span>RAG</span><span>OCR</span><span>Agents</span><span>Local or hosted LLM</span></div>
+        </aside>
+      </div>
+    </article>
+
+    <article class="case reveal" data-case="shelf">
+      <div class="case-head">
+        <span class="mono case-tag">Retail · E-commerce GenAI</span>
+        <h3>Shelfcraft</h3>
+        <p class="case-lede">A generative-AI creative studio for e-commerce sellers: from product data and reviews to listing copy, images, A+ content and video.</p>
+      </div>
+      <div class="case-body">
+        <div>
+          <h4 class="mono">What it does</h4>
+          <ul class="case-list">
+            <li><strong>Product intelligence.</strong> Personas, USPs, objections and marketing angles, drawn from the catalog, customer reviews and category benchmarks, with assumptions listed.</li>
+            <li><strong>Brand-safe generation.</strong> Brand rules (allowed and banned claims, look, layout) are enforced in every copy prompt and image plan.</li>
+            <li><strong>Image &amp; design pipeline.</strong> Scene generation, background removal, object removal, a layered design editor, A+ modules and slideshow product videos.</li>
+            <li><strong>Bulk &amp; mobile.</strong> "Factory" runs for whole catalogs, CSV import/export, team mode, and an Android companion app.</li>
+          </ul>
+        </div>
+        <aside class="case-facts">
+          <div><span class="mono">AI engines</span><strong>Open models, run locally</strong></div>
+          <div><span class="mono">Models</span><strong>Qwen 2.5 · SD-Turbo · U²-Net · LaMa</strong></div>
+          <div><span class="mono">Cost to run</span><strong>Free local AI by default</strong></div>
+          <div><span class="mono">Clients</span><strong>Web · Android</strong></div>
+          <div class="chips-l"><span>GenAI</span><span>Vision</span><span>Provenance labels</span></div>
+        </aside>
+      </div>
+    </article>
+
+    <article class="case reveal" data-case="retain">
+      <div class="case-head">
+        <span class="mono case-tag">SaaS · Predictive AI + GenAI · Client project (Upwork)</span>
+        <h3>RetainAI</h3>
+        <p class="case-lede">Churn and retention intelligence for a SaaS business: it predicts which customers are likely to leave, explains why, and drafts the retention play.</p>
+      </div>
+      <div class="case-body">
+        <div>
+          <h4 class="mono">What it does</h4>
+          <ul class="case-list">
+            <li><strong>Customer 360 warehouse.</strong> Users, subscriptions, usage events, support tickets and marketing engagement are joined in SQL into one customer view, with behavioural features for modelling.</li>
+            <li><strong>Churn prediction.</strong> Logistic regression, decision tree, random forest and XGBoost models, compared on ROC-AUC, precision, recall and F1.</li>
+            <li><strong>Explainable AI.</strong> SHAP shows the churn drivers across the whole customer base and for each individual account, so every risk score can be explained to the business.</li>
+            <li><strong>GenAI retention copilot.</strong> A locally hosted LLM (Phi-3 via Ollama) turns each customer's signals into a churn explanation, an executive summary and retention recommendations.</li>
+            <li><strong>Decision dashboards.</strong> A Streamlit app (executive KPIs, customer lookup, churn analytics, AI insights) and Power BI dashboards by plan, country and industry.</li>
+          </ul>
+        </div>
+        <aside class="case-facts">
+          <div><span class="mono">Engagement</span><strong>Delivered for an Upwork client</strong></div>
+          <div><span class="mono">Stack</span><strong>Python · SQL · XGBoost · SHAP</strong></div>
+          <div><span class="mono">Interfaces</span><strong>Streamlit · Power BI</strong></div>
+          <div><span class="mono">LLM</span><strong>Phi-3, self-hosted (Ollama)</strong></div>
+          <div class="chips-l"><span>Predictive ML</span><span>Explainable AI</span><span>GenAI</span><span>BI</span></div>
+          <a class="case-link" href="https://github.com/imananyo/RetainAI-AI-Powered-SaaS-Churn-Retention-Intelligence-Platform" target="_blank" rel="noopener">View source on GitHub →</a>
+        </aside>
+      </div>
+    </article>
+
+    <article class="case reveal" data-case="spec">
+      <div class="case-head">
+        <span class="mono case-tag">Product teams · GenAI copilot</span>
+        <h3>Specboard</h3>
+        <p class="case-lede">An AI product-management workspace where product managers, founders, engineers and designers draft, review and share product documents faster.</p>
+      </div>
+      <div class="case-body">
+        <div>
+          <h4 class="mono">What it does</h4>
+          <ul class="case-list">
+            <li><strong>Chat that writes documents.</strong> PRDs appear in tabs beside the conversation, from 36 built-in templates or your own. Tools search your documents, your product and competitor map and your project knowledge, and every answer shows its sources.</li>
+            <li><strong>AI review &amp; editing.</strong> A "head of product" review with one-click fixes, AI edits on any selection, version history, comments, and export to Word, Markdown, HTML or PDF.</li>
+            <li><strong>Planning suite.</strong> Roadmaps, RICE / ICE / MoSCoW prioritisation, user stories, brainstorm boards, and spec-to-prototype handoff.</li>
+            <li><strong>Competitive intelligence.</strong> Scans public websites into a company → product → feature map and writes competitive analyses.</li>
+            <li><strong>Built for teams &amp; agents.</strong> Real-time co-editing, team workspaces, push to Linear, GitHub, Notion, Confluence and Slack, plus a REST API and an MCP server, so AI agents can read and write specs.</li>
+          </ul>
+        </div>
+        <aside class="case-facts">
+          <div><span class="mono">Pattern</span><strong>Copilot + RAG + MCP agent tools</strong></div>
+          <div><span class="mono">Stack</span><strong>React 19 · TipTap · Express 5 · SQLite · Yjs</strong></div>
+          <div><span class="mono">AI</span><strong>Local (Ollama) or hosted (OpenAI-compatible, Anthropic)</strong></div>
+          <div><span class="mono">Quality</span><strong>41 API tests · 16 end-to-end flows</strong></div>
+          <div class="chips-l"><span>GenAI</span><span>Agents</span><span>Real-time</span><span>Integrations</span></div>
+          <a class="case-link" href="https://github.com/imananyo/Specboard" target="_blank" rel="noopener">View source on GitHub →</a>
+        </aside>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- Platform tabs -->
+<section class="section" id="platform" aria-labelledby="plat-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 id="plat-title">Narcissus is built<br><span class="accent">for the enterprise.</span></h2>
+    </div>
+  </div>
+  <div class="plat reveal">
+    <div class="wrap plat-inner">
+      <div class="plat-tabs" role="tablist" aria-label="Platform capabilities">
+        <button role="tab" aria-selected="true" data-tab="0"><strong>Model-agnostic core</strong><span>Closed and open-weight models behind one governed gateway.</span></button>
+        <button role="tab" aria-selected="false" data-tab="1"><strong>Data governance</strong><span>Your access rules enforced on every retrieval and every answer.</span></button>
+        <button role="tab" aria-selected="false" data-tab="2"><strong>Deploy anywhere</strong><span>Your VPC, on-prem, or sovereign cloud regions.</span></button>
+        <button role="tab" aria-selected="false" data-tab="3"><strong>Production SLAs</strong><span>Latency, uptime and quality targets — in the contract.</span></button>
+      </div>
+      <div class="plat-view" role="tabpanel">
+        <svg id="graph" viewBox="0 0 600 420" aria-hidden="true"></svg>
+        <div class="plat-caption mono" id="platCaption"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Delivery step chart -->
+<section class="section" id="delivery" aria-labelledby="del-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 id="del-title">From pilot to production,<br><span class="accent">lined up.</span></h2>
+      <p>A fixed delivery path with a measurable gate at every step. You see value before you scale spend.</p>
+    </div>
+    <div class="steps reveal">
+      <svg id="stepChart" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <ol class="step-list">
+        <li><span class="mono">01 · Week 0–2</span><strong>Discovery</strong><p>Use-case scoring, data audit, success metrics and a golden eval set.</p></li>
+        <li><span class="mono">02 · Week 3–6</span><strong>Pilot</strong><p>A working system on real data, scored against your bar with real users.</p></li>
+        <li><span class="mono">03 · Week 7–12</span><strong>Production</strong><p>Security review, SSO, guardrails, monitoring and SLAs go live.</p></li>
+        <li><span class="mono">04 · Ongoing</span><strong>Scale</strong><p>New use cases on the same platform, with shared retrieval and evals.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- Metrics -->
+<section class="metrics" aria-label="Outcomes">
+  <div class="wrap metrics-inner">
+    <div class="reveal"><strong data-count="12">0</strong><span>weeks, median time to production</span></div>
+    <div class="reveal"><strong data-count="94" data-suffix="%">0</strong><span>answer accuracy on client eval sets</span></div>
+    <div class="reveal"><strong data-count="60" data-suffix="%">0</strong><span>average cost cut after model adaptation</span></div>
+    <div class="reveal"><strong data-count="99.9" data-suffix="%" data-dec="1">0</strong><span>uptime SLA on managed deployments</span></div>
+  </div>
+</section>
+
+<!-- Comparison -->
+<section class="section" id="compare" aria-labelledby="cmp-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 id="cmp-title">Why teams choose<br><span class="accent">Narcissus.</span></h2>
+      <p>How we compare with the usual ways enterprises get AI into production.</p>
+    </div>
+    <div class="table-wrap reveal">
+      <table class="cmp">
+        <thead><tr><th></th><th class="us">Narcissus</th><th>Build it in-house</th><th>Large consultancy</th><th>Point SaaS tool</th></tr></thead>
+        <tbody>
+          <tr><th>Time to production</th><td class="us">~12 weeks</td><td>6–12 months</td><td>6+ months</td><td>Fast, but narrow</td></tr>
+          <tr><th>Runs on your data &amp; perimeter</th><td class="us yes">Yes — VPC / on-prem</td><td class="yes">Yes</td><td class="part">Varies</td><td class="no">Usually vendor cloud</td></tr>
+          <tr><th>Model choice</th><td class="us yes">Any model, swappable</td><td class="part">What you build</td><td class="part">Partner-led</td><td class="no">Locked in</td></tr>
+          <tr><th>Evals on your own bar</th><td class="us yes">Built in, continuous</td><td class="part">If you build it</td><td class="part">One-off reports</td><td class="no">Generic metrics</td></tr>
+          <tr><th>Agents + GenAI + RAG on one platform</th><td class="us yes">Yes</td><td class="part">Fragmented</td><td class="part">Per project</td><td class="no">Single use case</td></tr>
+          <tr><th>Quality SLAs in contract</th><td class="us yes">Yes</td><td class="no">—</td><td class="no">Rare</td><td class="no">Uptime only</td></tr>
+          <tr><th>You own the IP</th><td class="us yes">Yes</td><td class="yes">Yes</td><td class="part">Negotiated</td><td class="no">No</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section tinted" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq">
+    <div class="faq-head reveal">
+      <h2 id="faq-title">Questions teams<br><span class="accent">ask first.</span></h2>
+      <div class="faq-help">
+        <strong>Still have questions?</strong>
+        <p>Talk it through with a Narcissus solutions architect. 30 minutes, tailored to your use case.</p>
+        <a class="btn btn-outline" href="#contact">Book a call</a>
+      </div>
+    </div>
+    <div class="faq-list reveal">
+      <details open><summary>Is Narcissus right for our organisation?</summary><p>Narcissus is for enterprises that want AI systems running on their own data — with security review, audit trails and measurable quality. If you have a backlog of AI use cases and limited time to staff each one, we're a fit.</p></details>
+      <details><summary>Where does our data go?</summary><p>Nowhere you haven't approved. We deploy inside your VPC or data centre, honour your existing access controls at retrieval time, and never use your data to train shared models.</p></details>
+      <details><summary>Which models do you use?</summary><p>Whichever clears your quality bar at the lowest cost — commercial APIs, open-weight models, or a fine-tuned model we adapt for you. You can swap models without rebuilding the system.</p></details>
+      <details><summary>How soon will we see results?</summary><p>A scored pilot on your data typically runs by week six. Most clients reach production around week twelve.</p></details>
+      <details><summary>What if a new model or setup performs worse?</summary><p>It doesn't ship. Every change runs against your eval set first, and regressions block the release automatically.</p></details>
+      <details><summary>Who owns what we build?</summary><p>You do. Code, prompts, eval sets and fine-tuned weights built for you are yours.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / contact -->
+<section class="cta" id="contact" aria-labelledby="cta-title">
+  <canvas id="ctaCanvas" aria-hidden="true"></canvas>
+  <div class="wrap cta-inner">
+    <div class="reveal">
+      <h2 id="cta-title">Make your AI<br><span class="accent-light">see itself clearly.</span></h2>
+      <p>Tell us about your use case. A solutions architect will reply within one business day.</p>
+      <div class="direct">
+        <span class="mono">Or reach out directly</span>
+        <a class="mail-link" href="mailto:duttaananya8609@gmail.com?subject=Narcissus%20%E2%80%94%20enquiry">
+          <span class="mail-text">duttaananya8609@gmail.com</span>
+        </a>
+      </div>
+    </div>
+    <div class="form-slot reveal">
+    <form class="form" id="demoForm" novalidate>
+      <div class="row2">
+        <label>Full name<input name="name" required autocomplete="name"></label>
+        <label>Work email<input name="email" type="email" required autocomplete="email"></label>
+      </div>
+      <div class="row2">
+        <label>Company<input name="company" required autocomplete="organization"></label>
+        <label>Interest
+          <select name="interest"><option>AI agents</option><option>Generative AI apps</option><option>RAG / enterprise search</option><option>Evaluation &amp; guardrails</option><option>Not sure yet</option></select>
+        </label>
+      </div>
+      <div class="row2">
+        <label>Phone / WhatsApp <em>(optional)</em><input name="phone" type="tel" autocomplete="tel" placeholder="+91 …"></label>
+        <fieldset class="pref"><legend>Preferred contact</legend>
+          <label class="radio"><input type="radio" name="contactPref" value="email" checked> Email</label>
+          <label class="radio"><input type="radio" name="contactPref" value="whatsapp"> WhatsApp</label>
+        </fieldset>
+      </div>
+      <label>What do you want to build?<textarea name="msg" rows="3" maxlength="3000"></textarea></label>
+      <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn btn-primary btn-wide" type="submit">Book a demo →</button>
+      <p class="form-err" role="alert" hidden></p>
+    </form>
+    <div class="form-done" id="formDone" hidden tabindex="-1">
+      <span class="done-ico" aria-hidden="true">✓</span>
+      <h3>Demo request received.</h3>
+      <p>A solutions architect will contact you within one business day.</p>
+      <a class="btn btn-wa" id="waLink" href="#" target="_blank" rel="noopener" hidden>Chat with us on WhatsApp →</a>
+      <button class="under linklike" type="button" id="bookAnother">Book another demo</button>
+    </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="22" height="22"><span>narcissus</span></a>
+      <p>Enterprise AI agents, generative AI and RAG — grounded in your data.</p>
+    </div>
+    <nav aria-label="Solutions"><h4 class="mono">SOLUTIONS</h4><a href="#solutions">AI Agents</a><a href="#solutions">Generative AI</a><a href="#solutions">RAG systems</a><a href="#solutions">Managed ops</a></nav>
+    <nav aria-label="Platform"><h4 class="mono">PLATFORM</h4><a href="#platform">Gateway</a><a href="#evals">Evaluations</a><a href="#platform">Governance</a><a href="#platform">Deployment</a></nav>
+    <nav aria-label="Company"><h4 class="mono">COMPANY</h4><a href="#work">Our work</a><a href="#compare">Why Narcissus</a><a href="#delivery">How we deliver</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+  </div>
+  <div class="wrap foot-base"><span>© 2026 Narcissus</span><span class="mono">SOC 2 · ISO 27001 · GDPR-ready</span></div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
